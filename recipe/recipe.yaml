@@ -1,0 +1,57 @@
+schema_version: 1
+
+context:
+  name: jmespath
+  version: "1.7.0"
+  ruby_min: "3.3"
+
+package:
+  name: rb-jmespath
+  version: ${{ version }}
+
+source:
+  url: https://rubygems.org/downloads/${{ name }}-${{ version }}.gem
+  sha256: bc157b11bf3fd676b1156d64370f62c65d9d5a9b5dd827360957f42321d76ca7
+
+build:
+  number: 0
+  noarch: generic
+  script:
+    - gem install -N -l -V --norc --ignore-dependencies ${{ name }}-${{ version }}.gem
+    - gem unpack ${{ name }}-${{ version }}.gem
+
+requirements:
+  host:
+    - ruby ${{ ruby_min }}.*
+  run:
+    - ruby >=${{ ruby_min }}
+
+tests:
+  - package_contents:
+      files:
+        - share/rubygems/gems/${{ name }}-${{ version }}/lib/jmespath.rb
+        - share/rubygems/bin/jmespath.rb
+        - share/rubygems/specifications/${{ name }}-${{ version }}.gemspec
+  - script:
+      - ruby -r jmespath -e 'exit 0'
+    requirements:
+      run:
+        - ruby ${{ ruby_min }}.*
+  - script:
+      - ruby -r jmespath -e 'exit 0'
+    requirements:
+      run:
+        - ruby 4.0.*
+
+about:
+  homepage: https://rubygems.org/gems/jmespath
+  license: Apache-2.0
+  license_file: ${{ name }}-${{ version }}/LICENSE.txt
+  summary: Implements JMESPath for Ruby
+  documentation: https://www.rubydoc.info/gems/jmespath
+  repository: https://github.com/jmespath/jmespath
+
+extra:
+  recipe-maintainers:
+    - conda-forge/ruby
+    - pierrsc
